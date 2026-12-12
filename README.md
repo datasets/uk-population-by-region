@@ -1,4 +1,4 @@
-The UK had about 69.5 million people in mid-2025. Since 1981 the East of England, the South West, the South East and London have each grown by about a third; the North East has grown by 5% and Scotland by 7%. In the year to mid-2025 London's population fell by about 27,000, while the North West, the East and the South East kept growing. This dataset gives the population of the UK, Great Britain, England, Wales, Scotland, Northern Ireland and England's nine regions for every year from 1981 to 2025, from the Office for National Statistics' mid-year estimates.
+The UK had about 69.5 million people in mid-2025. Since 1981 the East of England, the South West, the South East and London have each grown by about a third; the North East has grown by 5% and Scotland by 7%. In the year to mid-2025 London's population fell by about 27,000, while the North West, the East and the South East kept growing. This dataset gives the population of the UK, Great Britain, England, Wales, Scotland, Northern Ireland and England's nine regions for every year from 1981 to 2025 (from 1992 for the UK and Northern Ireland), from the Office for National Statistics' mid-year estimates.
 
 ## What stands out
 
@@ -9,7 +9,7 @@ The UK had about 69.5 million people in mid-2025. Since 1981 the East of England
 
 ## Data
 
-- `data/population-by-year.csv`: one row per area and year: population at 30 June and the percent change from the year before. Areas are the United Kingdom and Great Britain (`total`), England, Wales, Scotland and Northern Ireland (`country`), and England's nine regions (`region`). Regions add up to England and countries to the UK; don't add across types.
+- `data/population-by-year.csv`: one row per area and year: population at 30 June and the percent change from the year before. Areas are the United Kingdom and Great Britain (`total`), England, Wales, Scotland and Northern Ireland (`country`), and England's nine regions (`region`). Regions add up to England and countries to the UK (to Great Britain before 1992, when Northern Ireland is missing); don't add across types, or the United Kingdom and Great Britain rows together.
 - `data/growth.csv`: one row per area: population in its first year and in 2025, the percent change between them, and the change in the latest year.
 
 The United Kingdom and Northern Ireland start in 1992 here; the other areas start in 1981.

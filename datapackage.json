@@ -1,7 +1,7 @@
 {
   "name": "uk-population-by-region",
   "title": "UK Population by Region",
-  "description": "Population of the UK, its four countries and England's nine regions every year from 1981 to 2025, from ONS mid-year estimates. The East and the South have grown by a third since 1981, the North East by 5%; London shrank in the year to mid-2025.",
+  "description": "Population of England's nine regions, Wales and Scotland every year from 1981 to 2025, and of the UK and Northern Ireland from 1992, from ONS mid-year estimates. The East and the South have grown by a third since 1981, the North East by 5%; London shrank in the year to mid-2025.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -101,7 +101,7 @@
     {
       "name": "growth",
       "path": "data/growth.csv",
-      "title": "Population growth by area, from 1981 to the latest year",
+      "title": "Population growth by area, from its first year (1981; 1992 for the UK and Northern Ireland) to the latest year",
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {

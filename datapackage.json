@@ -1,0 +1,232 @@
+{
+  "name": "uk-population-by-region",
+  "title": "UK Population by Region",
+  "description": "Population of the UK, its four countries and England's nine regions every year from 1981 to 2025, from ONS mid-year estimates. The East and the South have grown by a third since 1981, the North East by 5%; London shrank in the year to mid-2025.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "UK population by region",
+    "population of English regions",
+    "UK population over time",
+    "London population",
+    "Scotland population",
+    "Wales population",
+    "Northern Ireland population",
+    "ONS mid-year population estimates",
+    "regional population growth UK",
+    "population change by region"
+  ],
+  "licenses": [
+    {
+      "name": "OGL-UK-3.0",
+      "title": "Open Government Licence v3.0. Nomis copyright page: \"Under the terms of the Open Government Licence (OGL) ... anyone wishing to use or re-use ONS material, whether commercially or privately, may do so freely ... Users should include a source accreditation to ONS: Source: Office for National Statistics\"",
+      "path": "https://www.nomisweb.co.uk/home/copyright.asp"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Office for National Statistics, mid-year population estimates (Nomis dataset NM_31_1: Population estimates - local authority based by five year age band)",
+      "path": "https://www.nomisweb.co.uk/datasets/pestnew"
+    },
+    {
+      "title": "ONS, Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2025 (released 1 October 2026)",
+      "path": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "annual",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "population-by-year": {
+          "key": [
+            "year",
+            "area_code"
+          ],
+          "dateField": "year"
+        },
+        "growth": {
+          "key": "area_code"
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "population-by-year",
+      "path": "data/population-by-year.csv",
+      "title": "Population by area and year, mid-year estimates",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area_code"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year of the estimate; each estimate is for 30 June of that year."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "United Kingdom, Great Britain, one of the four countries, or one of England's nine regions."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ONS geography code (K02 UK, K03 Great Britain, E92/W92/S92/N92 countries, E12 English regions)."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "total (United Kingdom, Great Britain), country or region. Regions add up to England; countries add up to the UK; do not add across types."
+          },
+          {
+            "name": "population",
+            "type": "integer",
+            "description": "Usually resident population at mid-year, all ages."
+          },
+          {
+            "name": "change_from_previous_year_pct",
+            "type": "number",
+            "description": "Percent change from the previous year's estimate. Blank in an area's first year."
+          }
+        ]
+      }
+    },
+    {
+      "name": "growth",
+      "path": "data/growth.csv",
+      "title": "Population growth by area, from 1981 to the latest year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "area_code"
+        ],
+        "fields": [
+          {
+            "name": "area",
+            "type": "string",
+            "description": "Area name, as in population-by-year."
+          },
+          {
+            "name": "area_code",
+            "type": "string",
+            "description": "ONS geography code."
+          },
+          {
+            "name": "area_type",
+            "type": "string",
+            "description": "total, country or region."
+          },
+          {
+            "name": "first_year",
+            "type": "year",
+            "description": "First year with an estimate in this dataset: 1981, or 1992 for Northern Ireland and the United Kingdom."
+          },
+          {
+            "name": "population_first_year",
+            "type": "integer",
+            "description": "Population in the first year."
+          },
+          {
+            "name": "latest_year",
+            "type": "year",
+            "description": "Latest year."
+          },
+          {
+            "name": "population_latest_year",
+            "type": "integer",
+            "description": "Population in the latest year."
+          },
+          {
+            "name": "change_pct",
+            "type": "number",
+            "description": "Percent change from the first year to the latest year."
+          },
+          {
+            "name": "change_last_year_pct",
+            "type": "number",
+            "description": "Percent change in the latest year (from the year before)."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "growth-since-1981",
+      "title": "Since 1981 the East of England has grown by a third, the North East by 5%",
+      "description": "Population growth from mid-1981 to mid-2025 in England's nine regions, Wales and Scotland, percent. Northern Ireland's estimates here start in 1992 (up 19% since then).",
+      "resourceName": "growth",
+      "specType": "plot",
+      "spec": {
+        "height": 420,
+        "marginLeft": 190,
+        "x": {
+          "grid": true,
+          "label": "Population change, 1981 to 2025 (%)"
+        },
+        "y": {
+          "label": null,
+          "domain": [
+            "East",
+            "South West",
+            "London",
+            "South East",
+            "East Midlands",
+            "West Midlands",
+            "Yorkshire and The Humber",
+            "Wales",
+            "North West",
+            "Scotland",
+            "North East"
+          ]
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "change_pct",
+            "y": "area",
+            "fill": "#111827",
+            "filter": [
+              {
+                "field": "area_type",
+                "eq": "region"
+              }
+            ]
+          },
+          {
+            "type": "barX",
+            "x": "change_pct",
+            "y": "area",
+            "fill": "#6b7280",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "Scotland"
+              }
+            ]
+          },
+          {
+            "type": "barX",
+            "x": "change_pct",
+            "y": "area",
+            "fill": "#6b7280",
+            "filter": [
+              {
+                "field": "area",
+                "eq": "Wales"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -170,7 +170,7 @@
         "marginLeft": 190,
         "x": {
           "grid": true,
-          "label": "Population change, 1981 to 2025 (%)"
+          "label": "Population change since 1981 (%)"
         },
         "y": {
           "label": null,
